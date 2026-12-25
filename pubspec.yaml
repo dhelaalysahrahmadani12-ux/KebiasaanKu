@@ -1,0 +1,65 @@
+name: kebiasaanku
+description: KebiasaanKu Warm Routine - Final, Praktikum 1–12.
+publish_to: none
+version: 1.0.0+4
+
+environment:
+  sdk: '>=3.5.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  provider: ^6.1.2
+  http: ^1.2.2
+  sqflite: ^2.4.1
+  path: ^1.9.0
+  firebase_core: ^3.8.0
+  firebase_auth: ^5.3.3
+  cloud_firestore: ^5.5.0
+  firebase_messaging: ^15.1.5
+  shared_preferences: ^2.3.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  integration_test:
+    sdk: flutter
+  flutter_launcher_icons: ^0.14.2
+  flutter_native_splash: ^2.4.3
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/
+    - assets/icon/
+
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Inter-Bold.ttf
+          weight: 700
+
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: assets/icon/app_icon.png
+  min_sdk_android: 24
+
+flutter_native_splash:
+  android: true
+  ios: false
+  web: false
+  color: "#F4E9D5"
+  color_dark: "#17262D"
+  image: assets/images/empty_habit_light.png
+  image_dark: assets/images/empty_habit_light.png
+
+  android_12:
+    color: "#F4E9D5"
+    color_dark: "#17262D"
+    image: assets/images/splash_logo.png
+    image_dark: assets/images/splash_logo.png

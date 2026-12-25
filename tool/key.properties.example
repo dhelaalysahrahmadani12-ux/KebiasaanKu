@@ -1,0 +1,6 @@
+# Copy to android/key.properties; fill in locally. Do not commit.
+# Use forward slashes and absolute Windows path or path relative to android/app.
+storeFile=C:/Users/USERNAME/kebiasaanku-upload.jks
+storePassword=CHANGE_ME
+keyPassword=CHANGE_ME
+keyAlias=upload

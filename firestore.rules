@@ -1,0 +1,43 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owner(uid) { return request.auth != null && request.auth.uid == uid; }
+    function validRecord(key) {
+      let r = request.resource.data;
+      return r.keys().hasOnly(['type','id','revision','deleted','data'])
+        && r.id is string && r.id.size() > 0 && r.id.size() <= 180
+        && r.revision is int && r.revision > 0
+        && r.deleted is bool && r.data is map
+        && (
+          (r.type == 'habit' && key == 'h_' + r.id &&
+            (r.deleted == true ||
+              (r.data.id == r.id && r.data.name is string && r.data.name.size() > 0
+                && r.data.name.size() <= 60 && r.data.target is int
+                && r.data.target >= 1 && r.data.target <= 7
+                && r.data.category is string && r.data.reminder is string
+                && r.data.offsetMinutes is int && r.data.updatedAt == r.revision)))
+          ||
+          (r.type == 'log' && r.deleted == false && key == 'l_' + r.id
+            && r.data.habitId is string && r.data.date is string
+            && r.id == r.data.habitId + '_' + r.data.date
+            && r.data.done is bool && r.data.updatedAt == r.revision)
+        );
+    }
+    match /users/{uid}/records/{key} {
+      allow read: if owner(uid);
+      allow create: if owner(uid) && validRecord(key);
+      allow update: if owner(uid) && validRecord(key)
+        && request.resource.data.revision >= resource.data.revision;
+      // Delete is represented by a tombstone, so offline devices cannot resurrect it.
+      allow delete: if false;
+    }
+    match /users/{uid}/devices/{token} {
+      allow read, delete: if owner(uid);
+      allow create, update: if owner(uid)
+        && request.resource.data.keys().hasOnly(['token','enabled','updatedAt'])
+        && request.resource.data.token == token && request.resource.data.enabled is bool
+        && request.resource.data.updatedAt is timestamp;
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}
