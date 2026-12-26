@@ -1,3 +1,6 @@
+Dhela Alysah Rahmadani 241011068
+Sahra Salsabila. H 241011023
+
 # KebiasaanKu — Final v1.0.0 (Modul 1–12)
 Habit Tracker mahasiswa • Warm Routine, kalender checklist, Light/Dark Mode. Paket final turunan source Tahap 2 yang berhasil dijalankan pengguna, dan Tahap 3 Firebase. Provider sesi ditempatkan di atas MaterialApp/Navigator agar semua halaman mendapat state yang sama. Target Android.
 
