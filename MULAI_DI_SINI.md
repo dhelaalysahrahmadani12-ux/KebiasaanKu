@@ -1,5 +1,5 @@
 # KebiasaanKu Final v1.0.0
-Ini satu paket source lengkap untuk Modul 1–12. Tidak perlu menyalin kode dari ZIP tahap 1, 2 atau 3.
+Ini satu paket source lengkap untuk Modul 1–12. Tidak perlu menyalin kode dari ZIP tahap 1, 2 atau 3..
 
 ## 1 — Setup sekali
 Ekstrak ke folder baru, buka folder KebiasaanKu_Final pada VS Code. Gunakan Android dan Flutter SDK yang sebelumnya berhasil menjalankan Tahap 2.
